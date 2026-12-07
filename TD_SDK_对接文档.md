@@ -1,6 +1,6 @@
 # TD SDK 对接文档
 
-> 文档版本：**1.1.6** · Android `1.1.2.11` · iOS `1.1.2.13`
+> 文档版本：**1.1.6** · Android `1.1.2.14` · iOS `1.1.2.15`
 
 在线阅读：https://tydeonj.github.io/td-sdk-docs/
 

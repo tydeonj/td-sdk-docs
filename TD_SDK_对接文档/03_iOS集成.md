@@ -1,6 +1,6 @@
 # 03 iOS 集成
 
-> 文档版本：1.1.6 · SDK `1.1.2.14`
+> 文档版本：1.1.6 · SDK `1.1.2.15`
 
 推荐把 **TD 核心和全部广告源** 都加上（每个源都是 **TD 模块 + 官方 SDK**）。只加 TD 模块、没加官方 SDK，加载会失败（错误码 `1020`）。
 
@@ -16,7 +16,7 @@
 | Xcode | 14 及以上 |
 | 接入 | CocoaPods，`use_frameworks! :linkage => :static` |
 | Other Linker Flags | **必须** `-ObjC`（保留 `$(inherited)`） |
-| 当前 SDK | `1.1.2.14` |
+| 当前 SDK | `1.1.2.15` |
 
 ---
 
@@ -30,7 +30,7 @@ TD 模块走 CocoaPods Trunk（二进制在 Gitee）。对方官方 SDK 仍按�
 platform :ios, '12.0'
 use_frameworks! :linkage => :static
 
-ver = '1.1.2.14'
+ver = '1.1.2.15'
 
 target 'YourApp' do
   # TD 核心（两行必须同号）
@@ -76,7 +76,7 @@ pod 'TDAdsLtmb', '1.1.2.18'
 pod 'LitemobAd', '1.8.8'
 ```
 
-`LitemobAd` `1.8.8` 是静态库，头文件 `#import <LitemobAd/LitemobSDK.h>`。资源包为 `LitemobSDK.bundle`、`LitemobBaseSDK.bundle`、`LmbAdSDK.bundle`、`LTMBAdSDK.bundle`、`LML15ADSDK.bundle`、`LTMAdSDK.bundle`。`TDAdsLtmb` `1.1.2.18` 按这个模块编译。`1.1.2.15` 及更早仍引用旧的 `LitemobSDK`，不能和 `LitemobAd` 装在一起。对方 pod 会把 Always Embed Swift Standard Libraries 设为 YES。这个 xcframework 是静态库，不用 Embed。`TDAdsAdGain` 与 `TDAdsLtmb` 当前 `1.1.2.18`；`TDAdsJDSDK` 仍为 `1.1.2.15`；`TDAdsBase` / `TDAdsSDK` 仍是 `1.1.2.14`。
+`LitemobAd` `1.8.8` 是静态库，头文件 `#import <LitemobAd/LitemobSDK.h>`。资源包为 `LitemobSDK.bundle`、`LitemobBaseSDK.bundle`、`LmbAdSDK.bundle`、`LTMBAdSDK.bundle`、`LML15ADSDK.bundle`、`LTMAdSDK.bundle`。`TDAdsLtmb` `1.1.2.18` 按这个模块编译。`1.1.2.15` 及更早仍引用旧的 `LitemobSDK`，不能和 `LitemobAd` 装在一起。对方 pod 会把 Always Embed Swift Standard Libraries 设为 YES。这个 xcframework 是静态库，不用 Embed。`TDAdsAdGain` 与 `TDAdsLtmb` 当前 `1.1.2.18`；`TDAdsJDSDK` 仍为 `1.1.2.15`；`TDAdsBase` / `TDAdsSDK` 仍是 `1.1.2.15`。
 
 ---
 

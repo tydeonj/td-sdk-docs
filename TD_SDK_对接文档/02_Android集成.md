@@ -1,6 +1,6 @@
 # 02 Android 集成
 
-> 文档版本：1.1.7 · SDK `1.1.2.13`
+> 文档版本：1.1.7 · SDK `1.1.2.14`
 
 推荐把 **TD 核心和全部广告源** 都加上（每个源都是 **TD 模块 + 官方 SDK**）。只加了 TD 模块、没加官方 SDK，加载会失败（错误码 `1020`）。
 
@@ -16,7 +16,7 @@
 | minSdk | 16 |
 | Java | 8 及以上 |
 | 初始化进程 | **仅主进程**（否则 `1002`） |
-| 当前 SDK | `1.1.2.13` |
+| 当前 SDK | `1.1.2.14` |
 
 ---
 
@@ -43,7 +43,7 @@ allprojects {
 复制到 **app 模块** `dependencies`：
 
 ```groovy
-def tdVer = '1.1.2.13'
+def tdVer = '1.1.2.14'
 
 implementation "com.tyedo:td-ads-base:${tdVer}"
 implementation "com.tyedo:td-ads-sdk:${tdVer}"
