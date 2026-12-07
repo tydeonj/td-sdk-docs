@@ -1,7 +1,7 @@
 # TD SDK 对接文档
 
 > 文档版本：**1.1.6**  
-> SDK 版本：Android **`1.1.2.11`** · iOS **`1.1.2.13`**
+> SDK 版本：Android **`1.1.2.13`** · iOS **`1.1.2.14`**
 
 欢迎使用 TD 聚合 SDK。按下面顺序接入激励、插屏、开屏、横幅、原生。
 
@@ -175,7 +175,7 @@ SDK **不会**在 Load 成功后自动 Show。原生自渲染要先拼布局再 
 | minSdk | 16 |
 | Java | 8 及以上 |
 | 初始化进程 | **仅主进程**（否则 `1002`） |
-| 当前 SDK | `1.1.2.11` |
+| 当前 SDK | `1.1.2.14` |
 
 ---
 
@@ -202,7 +202,7 @@ allprojects {
 复制到 **app 模块** `dependencies`：
 
 ```groovy
-def tdVer = '1.1.2.11'
+def tdVer = '1.1.2.13'
 
 implementation "com.tyedo:td-ads-base:${tdVer}"
 implementation "com.tyedo:td-ads-sdk:${tdVer}"
@@ -394,7 +394,7 @@ TD 模块走 CocoaPods Trunk（二进制在 Gitee）。对方官方 SDK 仍按�
 platform :ios, '12.0'
 use_frameworks! :linkage => :static
 
-ver = '1.1.2.13'
+ver = '1.1.2.14'
 
 target 'YourApp' do
   # TD 核心（两行必须同号）
@@ -440,7 +440,7 @@ pod 'TDAdsLtmb', '1.1.2.18'
 pod 'LitemobAd', '1.8.8'
 ```
 
-`LitemobAd` `1.8.8` 是静态库，头文件 `#import <LitemobAd/LitemobSDK.h>`。资源包为 `LitemobSDK.bundle`、`LitemobBaseSDK.bundle`、`LmbAdSDK.bundle`、`LTMBAdSDK.bundle`、`LML15ADSDK.bundle`、`LTMAdSDK.bundle`。`TDAdsLtmb` `1.1.2.18` 按这个模块编译。`1.1.2.15` 及更早仍引用旧的 `LitemobSDK`，不能和 `LitemobAd` 装在一起。对方 pod 会把 Always Embed Swift Standard Libraries 设为 YES。这个 xcframework 是静态库，不用 Embed。`TDAdsAdGain` 与 `TDAdsLtmb` 当前 `1.1.2.18`；`TDAdsJDSDK` 仍为 `1.1.2.15`；`TDAdsBase` / `TDAdsSDK` 仍是 `1.1.2.13`。
+`LitemobAd` `1.8.8` 是静态库，头文件 `#import <LitemobAd/LitemobSDK.h>`。资源包为 `LitemobSDK.bundle`、`LitemobBaseSDK.bundle`、`LmbAdSDK.bundle`、`LTMBAdSDK.bundle`、`LML15ADSDK.bundle`、`LTMAdSDK.bundle`。`TDAdsLtmb` `1.1.2.18` 按这个模块编译。`1.1.2.15` 及更早仍引用旧的 `LitemobSDK`，不能和 `LitemobAd` 装在一起。对方 pod 会把 Always Embed Swift Standard Libraries 设为 YES。这个 xcframework 是静态库，不用 Embed。`TDAdsAdGain` 与 `TDAdsLtmb` 当前 `1.1.2.18`；`TDAdsJDSDK` 仍为 `1.1.2.15`；`TDAdsBase` / `TDAdsSDK` 仍是 `1.1.2.14`。
 
 ---
 
