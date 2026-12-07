@@ -22,7 +22,7 @@
 
 ## 2. 推荐 Podfile（核心 + 全部源）
 
-TD 模块走 CocoaPods Trunk（二进制在 Gitee）。对方官方 SDK 仍按各家文档。
+聚合从 Gitee tag 安装（CocoaPods Trunk 已不再收新版本）。广告源桥仍用 Trunk 上已有的版本号。对方官方 SDK 仍按各家文档。
 
 工程根目录 `Podfile`：
 
@@ -30,18 +30,16 @@ TD 模块走 CocoaPods Trunk（二进制在 Gitee）。对方官方 SDK 仍按�
 platform :ios, '12.0'
 use_frameworks! :linkage => :static
 
-ver = '1.1.2.15'
-
 target 'YourApp' do
-  # TD 核心（两行必须同号）
-  pod 'TDAdsBase', ver
-  pod 'TDAdsSDK',  ver
+  # TD 核心（两行必须同 tag）
+  pod 'TDAdsBase', :git => 'https://gitee.com/tydeo/td-ios-cocoapods.git', :tag => 'core-1.1.2.15'
+  pod 'TDAdsSDK',  :git => 'https://gitee.com/tydeo/td-ios-cocoapods.git', :tag => 'core-1.1.2.15'
 
-  # JinDai（下游 subspec 按 JinDai 官方补）。适配器 1.1.2.15，核心仍用上面的 ver
+  # JinDai（下游 subspec 按 JinDai 官方补）。适配器 1.1.2.15，核心用上面的 tag
   pod 'TDAdsJDSDK', '1.1.2.15'
   pod 'JinDaiSDK', :subspecs => ['JinDaiSDK']
 
-  # AdGain（Trunk 没有 4.2.8.9 时按 AdGain 文档改 :path）。适配器 1.1.2.18，核心仍用上面的 ver
+  # AdGain（Trunk 没有 4.2.8.9 时按 AdGain 文档改 :path）。适配器 1.1.2.18，核心用上面的 tag
   pod 'TDAdsAdGain', '1.1.2.18'
   pod 'AdGainSDK', '4.2.8.9'
 
